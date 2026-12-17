@@ -48,6 +48,7 @@ class gachaBuildsOptionsHandler {
 		}
 
 		this.switchBuild(newBuild)
+		this.saveBuilds()
 	}
 	
 	/**
