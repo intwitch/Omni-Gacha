@@ -152,13 +152,13 @@ function createAllEventHandlers(page) {
 	document.getElementById("optionsBuildsDeleteButton").addEventListener("click", (e) => { page.deleteCurrentBuildListener(e) })
 
 	document.getElementById("searchItemsOptions").addEventListener("keydown", (e) => {
-		if(e.key == "Enter") searchItemsTable.dispatchEvent(pageHandler.redrawRequest)
+		if(e.key == "Enter") page.searchListener(e, "items")
 	})
 	document.getElementById("searchCursesOptions").addEventListener("keydown", (e) => {
-		if(e.key == "Enter") searchCursesTable.dispatchEvent(pageHandler.redrawRequest)
+		if(e.key == "Enter") page.searchListener(e, "curses")
 	})
 	
 
-	document.getElementById("searchItemsButton").addEventListener("click", (e) => { searchItemsTable.dispatchEvent(pageHandler.redrawRequest) })
-	document.getElementById("searchCursesButton").addEventListener("click", (e) => { searchCursesTable.dispatchEvent(pageHandler.redrawRequest) })
+	document.getElementById("searchItemsButton").addEventListener("click", (e) => { page.searchListener(e, "items") })
+	document.getElementById("searchCursesButton").addEventListener("click", (e) => { page.searchListener(e, "curses") })
 };

@@ -28,6 +28,11 @@ class pageHandler {
 		curses: []
 	}
 
+	#searchResults = {
+		"items": [],
+		"curses": []
+	}
+
 	/**
 	 * @type {subMenuHandler}
 	 */
@@ -275,17 +280,50 @@ class pageHandler {
 		
 		//search tab
 		for (let button of document.querySelectorAll("#searchItemsTable th button")) {
-			button.addEventListener("click", function () {
-				itemSearchResults.sort(compareFunctionCreator(parseInt(this.value), (this.className === "ascendingButton")))
-				redrawHistoryTable("searchItemsTable", itemSearchResults, savedItemRolls);
+			button.addEventListener("click", (e) => {
+				this.#searchResults.items.sort(this.compareFunctionCreator(e.currentTarget.value, (e.currentTarget.className === "ascendingButton")))
+				document.querySelector(".itemsTable.searchTable").dispatchEvent(pageHandler.redrawRequest)
 			})
 		}
 		for (let button of document.querySelectorAll("#searchCursesTable th button")) {
-			button.addEventListener("click", function () {
-				curseSearchResults.sort(compareFunctionCreator(parseInt(this.value), (this.className === "ascendingButton")))
-				redrawHistoryTable("searchCursesTable", curseSearchResults, savedCurseRolls);
+			button.addEventListener("click", (e) => {
+				curseSearchResults.sort(this.compareFunctionCreator(e.currentTarget.value, (e.currentTarget.className === "ascendingButton")))
+				document.querySelector(".cursesTable.searchTable").dispatchEvent(pageHandler.redrawRequest)
 			})
 		}
+	}
+
+	compareFunctionCreator(key, ascending){
+		const normalCompareFunction = function(a, b){
+			let value = a.get(key) > b.get(key) ? 1 : -1
+			value*= ascending ? 1 : -1
+			return value
+		}
+
+		/// in the case of ranks, you basically need to treat F-EX as numbers
+		const rankCompareFunction = function(a, b){
+			const valueLookup = {
+				"F": 0,
+				"E": 1,
+				"D": 2,
+				"C": 3,
+				"B": 4,
+				"A": 5,
+				"S": 6,
+				"SS": 7,
+				"SSS": 8,
+				"EX": 9
+			}
+			const valueA = valueLookup[a.get(key)]
+			const valueB = valueLookup[b.get(key)]
+			let value = valueA > valueB ? 1 : -1
+			value*= ascending ? 1 : -1
+			return value
+		}
+
+		const rankCompareCases = ["magic", "memetic", "might", "mind", "motion", "moxie", "mutation", "myth", "rank"]
+
+		return rankCompareCases.indexOf(key) ? rankCompareFunction : normalCompareFunction
 	}
 
 	/**
@@ -440,10 +478,18 @@ class pageHandler {
 	 * @param {string} term "items"/curses
 	 */
 	redrawSearchTableListener(e, term){
-		const searchString = this.getSearchString(term);
-		const dataArray = this.#filteringHandler.searchTerm(searchString, term)
+		this.#redrawTableWithButton(e.currentTarget, this.#searchResults[term], "save", this.#buttonCallbackSave, term)
+	}
 
-		this.#redrawTableWithButton(e.currentTarget, dataArray, "save", this.#buttonCallbackSave, term)
+	/**
+	 * search, then dispatch search table redraw event
+	 * @param {Event} e 
+	 * @param {string} term 
+	 */
+	searchListener(e, term){
+		const searchString = this.getSearchString(term);
+		this.#searchResults[term] = this.#filteringHandler.searchTerm(searchString, term)
+		document.querySelector(`.${term}Table.searchTable`).dispatchEvent(pageHandler.redrawRequest)
 	}
 
 	/**
