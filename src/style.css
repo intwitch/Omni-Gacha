@@ -725,7 +725,7 @@ canvas {
     width: 65%;
 }
 
-#items{
+#items, #curses{
     padding: 0;
 }
 
@@ -853,4 +853,8 @@ canvas {
 
 #itemGachaDisplayStats span{
     background-color: #000077;
+}
+
+.noMargin{
+    margin: 0;
 }
