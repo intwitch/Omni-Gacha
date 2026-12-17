@@ -323,7 +323,7 @@ class pageHandler {
 
 		const rankCompareCases = ["magic", "memetic", "might", "mind", "motion", "moxie", "mutation", "myth", "rank"]
 
-		return rankCompareCases.indexOf(key) ? rankCompareFunction : normalCompareFunction
+		return (rankCompareCases.indexOf(key) != -1) ? rankCompareFunction : normalCompareFunction
 	}
 
 	/**
