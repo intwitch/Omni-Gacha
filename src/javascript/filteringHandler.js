@@ -438,8 +438,8 @@ class filteringHandler {
 		for(let searchObject of searchObjects){
 			let resultsDataParts = []
 			for(let key of searchObject.properties){
-				const filterFunction = this.#keyToFilter(key, term)
-				resultsDataParts.push( resultsData.filter(filterFunction(searchObject.values, key) ))
+				const filterFunction = this.#keyToFilter(key.toLowerCase(), term)
+				resultsDataParts.push( resultsData.filter(filterFunction(searchObject.values, key.toLowerCase()) ))
 			}
 			resultsData = arrayMerge(resultsDataParts)
 		}
