@@ -871,3 +871,33 @@ canvas {
 #itemGachaDisplayStats span{
     background-color: #000077;
 }
+
+#searchItems, #searchCurses{
+    margin: 0px 0px;
+}
+
+#searchCurses{
+    display: none;
+}
+
+#searchSelect{
+    background-color: #002;
+    width: 100%;
+    border: 2px solid #444;
+    height: min-content;
+    padding: 5px;
+    
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 1%;
+}
+
+#searchSelect button{
+    margin: auto auto;
+    width: 10%;
+    background: #593d00;
+    background: linear-gradient(0deg, rgba(89, 61, 0, 1) 0%, rgba(253, 187, 45, 1) 100%);
+    color: #FFF;
+    text-shadow: 2px 2px 5px #000;
+    
+}

@@ -699,4 +699,14 @@ class pageHandler {
 	static copyItem(item){
 		navigator.clipboard.writeText(item.toString())
 	}
+
+	changeSearchTab(term){
+		const itemsTab = document.getElementById("searchItems")
+		const cursesTab = document.getElementById("searchCurses")
+		const targetTab = (term == "items") ? itemsTab : cursesTab
+
+		itemsTab.style.display = "none"
+		cursesTab.style.display = "none"
+		targetTab.style.display = "block"
+	}
 }

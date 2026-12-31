@@ -161,4 +161,7 @@ function createAllEventHandlers(page) {
 
 	document.getElementById("searchItemsButton").addEventListener("click", (e) => { page.searchListener(e, "items") })
 	document.getElementById("searchCursesButton").addEventListener("click", (e) => { page.searchListener(e, "curses") })
+
+	document.getElementById("searchSelectItems").addEventListener("click", () => { page.changeSearchTab("items") })
+	document.getElementById("searchSelectCurses").addEventListener("click", () => { page.changeSearchTab("curses") })
 };
