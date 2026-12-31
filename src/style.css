@@ -943,7 +943,8 @@ canvas {
 }
 
 #curseGachaDisplay:hover{
-    height: fit-content;
+    height: 60%;
+    overflow-y: auto;
 }
 
 #cursesRollButton{
@@ -979,7 +980,7 @@ canvas {
     float: right;
 
     width: fit-content;
-    height: 100%;
+    height: fit-content
 }
 
 #curseGachaReward img{

@@ -40,6 +40,10 @@ class gachaCurse extends gachaTerm{
         return super.toBasicForm(basicValues)
     }
 
+    getDisplayHeader(){
+        return `${super.get("name")} | Severity: ${super.get("level")} | Target: ${super.get("target")} | Affects: ${super.get("affects")}`
+    }
+
      /**
      * convert an array of gacha curses to an array of their names. used to save builds.
      * @param {gachaCurse[]} cursesArray 
@@ -60,5 +64,4 @@ class gachaCurse extends gachaTerm{
 	static nameToFull(name, rawCurses){
         return super.nameToFull(name, rawCurses)
     }
-
 }

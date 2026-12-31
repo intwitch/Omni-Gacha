@@ -87,7 +87,6 @@ function arrayMerge(sourceArrays) {
  */
 function createAllEventHandlers(page) {
 
-	const cursesRollTable = document.querySelector(".rollTable.cursesTable")
 	const itemsHistoryTable = document.querySelector(".historyTable.itemsTable")
 	const cursesHistoryTable = document.querySelector(".historyTable.cursesTable")
 	const itemsSaveTables = document.querySelectorAll(".saveTable.itemsTable")
@@ -96,8 +95,8 @@ function createAllEventHandlers(page) {
 	const searchCursesTable = document.getElementById("searchCursesTable")
 
 	const itemGachaDisplay = document.getElementById("itemGachaDisplay")
+	const curseGachaDisplay = document.getElementById("curseGachaDisplay")
 
-	cursesRollTable.addEventListener("redrawRequest", (e) => { page.redrawRollTableListener(e, "curses") })
 	itemsHistoryTable.addEventListener("redrawRequest", (e) => { page.redrawHistoryTableListener(e, "items") })
 	cursesHistoryTable.addEventListener("redrawRequest", (e) => { page.redrawHistoryTableListener(e, "curses") })
 	searchItemsTable.addEventListener("redrawRequest", (e) => { page.redrawSearchTableListener(e, "items") })
@@ -110,6 +109,7 @@ function createAllEventHandlers(page) {
 	}
 
 	itemGachaDisplay.addEventListener("redrawRequest", () => {page.redrawItemGachaDisplay()})
+	curseGachaDisplay.addEventListener("redrawRequest", () => {page.redrawCurseGachaDisplay()})
 
 	document.getElementById("itemTokenDropdown").addEventListener("click", (e) => {page.rankFilterChangeListener(e)})
 

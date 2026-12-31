@@ -530,6 +530,21 @@ class pageHandler {
 		document.getElementById("itemGachaDisplayTags").innerText = item.tags.toString()
 	}
 
+	redrawCurseGachaDisplay(){
+		const curse = this.#history.curses[0]
+		document.getElementById("curseGachaHeader").innerText = curse.getDisplayHeader();
+		document.getElementById("curseGachaDescription").innerText = curse.get("description")
+		document.getElementById("curseGachaResolution").innerText = curse.get("resolution")
+		// capturing group 1 is amount, capturing group 2 is star level
+		const regexResults = /([1-9])x ([1-9]) Star/.exec(curse.get("reward"))
+
+		document.getElementById("curseGachaRewardAmount").innerText = `${regexResults[1]}x `
+		document.querySelector("#curseGachaReward > img").src = `/assets/items/tokens/${regexResults[2]}_STAR.webp`
+
+		const nsfw = curse.get("nsfw")
+		document.getElementById("curseGachaDisplayNSFW").innerText = nsfw ? `NSFW: Yes` : ""
+	}
+
 	/**
 	 * get the proper search string for search to use
 	 * @param {string} term 
@@ -662,7 +677,7 @@ class pageHandler {
 	 */
 	roll(term) {
 		try {
-			const rollDisplay = (term == "items") ? document.getElementById("itemGachaDisplay") : document.querySelector(`.rollTable.${term}Table`)
+			const rollDisplay = (term == "items") ? document.getElementById("itemGachaDisplay") : document.getElementById("curseGachaDisplay")
 			const result = this.#filteringHandler.getRandomTerm(term)
 
 			this.#history[term].unshift(result)
