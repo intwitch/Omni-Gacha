@@ -880,11 +880,26 @@
         <div id="curses" class="tabcontent">
             <div id="cursesMachine" class="gachaMachine">
                 <img src="assets/curses/Curses_Gacha.webp">
+                <button id="cursesRollButton"></button>
+                <button id="cursesSaveButton"></button>
+                <div id="curseGachaDisplay">
+                    <div id="curseGachaReward">
+                        <span>Reward:</span><br>
+                        <span id="curseGachaRewardAmount">2x</span>
+                        <img src="/assets/items/tokens/1_STAR.webp">
+                    </div>
+                    <div>
+                        <span id="curseGachaHeader">Curse Name | Severity: # | Target: You| Affects: Daily Life</span>
+                        <hr>
+                        <span id="curseGachaDescription">Description</span>
+                        <hr>
+                        <span id="curseGachaResolution">Resolution</span>
+                    </div>
+                </div>
             </div>
             <div class="solidBackground">
                 <div>
-                    <button id="cursesRollButton">Get Curse</button>
-                    <button id="cursesSaveButton">Save Curse</button>
+                    
                     <table id="cursesRollTable" class="cursesTable rollTable">
                         <caption>
                             <h2>Rolls</h2>

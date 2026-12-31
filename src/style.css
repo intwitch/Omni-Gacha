@@ -922,3 +922,67 @@ canvas {
 .noMargin{
     margin: 0;
 }
+
+#curseGachaDisplay{
+    background-color: gray;
+    color: #000;
+
+    position: absolute;
+    left: 7.05%;
+    bottom: 26%;
+
+    width: 86%;
+    height: 23%;
+
+    z-index: 3;
+
+    overflow-y: hidden;
+    overflow-x: hidden;
+
+    transition: all 0.3s ease-in-out 0s;
+}
+
+#curseGachaDisplay:hover{
+    height: fit-content;
+}
+
+#cursesRollButton{
+    position: absolute;
+    left: 40.8%;
+    top: 23%;
+
+    width: 18.5%;
+    height: 18.5%;
+
+    border-radius: 100%;
+}
+
+#cursesSaveButton{
+    position: absolute;
+    left: 37.5%;
+    top: 78%;
+
+    width: 25%;
+    height: 7.5%;
+}
+
+#cursesMachine > *{
+    margin: 0px 0px;
+    padding: 0px 0px;
+}
+
+#curseGachaDisplay > * {
+    border: 1px solid #000;
+}
+
+#curseGachaReward{
+    float: right;
+
+    width: fit-content;
+    height: 100%;
+}
+
+#curseGachaReward img{
+    width: 3.5em;
+    height: 3.5em;  
+}
