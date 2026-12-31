@@ -30,7 +30,7 @@ window.onload = function () {
  * @param {string} input 
  * @returns spllit array
  */
-function smartSplit(input, split) {
+function smartSplit(input, split, keepQuotes = false) {
 
 	var insideQuote = false;
 	var splitArray = input.split("");
@@ -40,6 +40,7 @@ function smartSplit(input, split) {
 	for (let char of splitArray) {
 		if (char == '\"') {
 			insideQuote = !insideQuote;
+			if(keepQuotes) finalArray[index] += char
 			continue;
 		}
 		if (char == split && !insideQuote) {
@@ -50,6 +51,8 @@ function smartSplit(input, split) {
 			finalArray[index] += char;
 		}
 	}
+
+	if(finalArray[index] == "") finalArray = finalArray.slice(0,-1)
 	return finalArray
 }
 

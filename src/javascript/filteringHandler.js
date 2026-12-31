@@ -57,7 +57,7 @@ class filteringHandler {
 	 * }>}
 	 */
 	static async loadParseJSON() {
-		const rawfetch = await fetch(valuesURL, {"cache": "default"})
+		const rawfetch = await fetch(valuesURL, {"cache": "reload"})
 		const values = await rawfetch.json()
 
 		const itemsArray = []
@@ -271,7 +271,7 @@ class filteringHandler {
 		let filterFunctionCreator = function (term) {
 			const value = term.get(key).toString().toLowerCase();
 			for (let filter of filterArray) {
-				if (value.includes(filter.toLowerCase())) return true
+				if (value.includes(filter.trim().toLowerCase())) return true
 			}
 			return false;
 		}
@@ -351,11 +351,13 @@ class filteringHandler {
 	 * @returns {{properties: string[], values: string[]}[]} searchObjects
 	 */
 	#searchTextToObjects(searchText){
-		const searchValues = this.#searchTextVerifySplit(searchText)
+		//const searchValues = this.#searchTextVerifySplit(searchText)
+		//look, verifiction was breaking people searching for re:zero, skipping it. TODO fix later
+		const searchValues = smartSplit(searchText, " ", false)
 		const searchObjects = []
 
 		for(let string of searchValues){
-			const parts = string.split(":")
+			const parts = smartSplit(searchText, ":")
 			searchObjects.push({
 				properties: smartSplit(parts[0], ","),
 				values: smartSplit(parts[1], ",")
@@ -375,7 +377,7 @@ class filteringHandler {
 	#searchTextVerifySplit(searchText){
 		let searchValues = smartSplit(searchText, " ")
 
-		const advancedSearchVerifyPattern = /^[a-z0-9 ]+(,[a-z0-9 ]+)*:[a-z0-9 ]+(,[a-z0-9 ]+)*$/i;
+		const advancedSearchVerifyPattern = /^[. ]+(,[. ]+)*:[.\:\" ]+(,[.\:\" ]+)*$/i;
 		searchValues = searchValues.filter(function (value) {
 			return (value.match(advancedSearchVerifyPattern));
 		});
