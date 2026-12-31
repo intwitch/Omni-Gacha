@@ -487,9 +487,13 @@ class pageHandler {
 	 * @param {string} term 
 	 */
 	searchListener(e, term){
-		const searchString = this.getSearchString(term);
-		this.#searchResults[term] = this.#filteringHandler.searchTerm(searchString, term)
-		document.querySelector(`.${term}Table.searchTable`).dispatchEvent(pageHandler.redrawRequest)
+		try{
+			const searchString = this.getSearchString(term);
+			this.#searchResults[term] = this.#filteringHandler.searchTerm(searchString, term)
+			document.querySelector(`.${term}Table.searchTable`).dispatchEvent(pageHandler.redrawRequest)
+		} catch(e){
+			alert(`Search failed with error: ${e}\nContact Intwitch`)
+		}
 	}
 
 	/**
