@@ -146,16 +146,26 @@ main {
     top: 0;
 }
 
-#selector > button.tabButton, #backLink > button{
-    width: 5%;
-    background-color: var(--unselected-button-color);
-    margin: auto 1.5em;
+#selector > button.tabButton, #backLink > button, #optionsButton{
+    width: fit-content;
+    background: none;
+    border: none;
+    margin: auto 0.1%;
     height: 3em;
 }
 
+/**
 .selectedButton {
     background-color: var(--selected-button-color) !important;
-    /* Is important blunt? yes. but I really don't care.*/
+    Is important blunt? yes. but I really don't care.
+    also might not need this anymore
+}
+*/
+header button img{
+    object-fit: scale-down;
+    margin: 0;
+    width: 100%;
+    height: 100%;
 }
 
 #backLink button{
@@ -271,8 +281,9 @@ input.advancedSearch{
 
 #logo {
     margin-right: auto;
+    margin-left: 1%;
     object-fit: contain;
-    height: 4em;
+    height: 5em;
 }
 
 button, #logo {
@@ -480,15 +491,6 @@ canvas {
 
 .amberColor{
     background-color: #ffbf00;
-}
-
-#optionsButton{
-    height: fit-content;
-    font-size: xx-large;
-    background: none!important;
-    border: none;
-    color: #0077FF;
-    margin: 0 0;
 }
 
 #optionsMenu{
