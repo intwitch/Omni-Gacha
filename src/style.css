@@ -300,10 +300,9 @@ button, #logo {
     align-items: center;
     text-align: center;
     width: 66%;
-    height: 85vh;
     margin: 0 auto;
-    background-color: var(--transparent-sub-element);
-    overflow-y: hidden;
+    background-color: #0008;
+    text-shadow: 2px 2px 2px black;
 }
 
 #home > h1, #home > h2 {
@@ -900,4 +899,22 @@ canvas {
     color: #FFF;
     text-shadow: 2px 2px 5px #000;
     
+}
+
+#homeTextEmphasis{
+    font-style: italic;
+    color: rgb(163, 139, 0);
+}
+
+#homeTokens img{
+    width: 5em;
+    height: 5em;
+}
+
+#homeExtraLinks, #homeSubmitLinks{
+    display: flex;
+    flex-flow: row balance;
+    justify-content: space-around;
+    width: 100%;
+    background-color: #9995;
 }
