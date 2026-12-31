@@ -549,10 +549,36 @@ canvas {
     margin: auto
 }
 
+#buildManagement{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+
+    justify-content: space-around;
+}
+
+#optionsBuildsDeleteButton{
+    margin: 0 auto;
+    background-color: red;
+    color: white;
+}
+
+#optionsBuildsDelete{
+    width: fit-content;
+    display: flex;
+    justify-content: center;
+}
+
 #optionsBuilds{
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
+
+    width: 50%;
+}
+
+#optionsBuilds input{
+    width: fit-content;
 }
 
 #optionsBuilds > *{
@@ -609,18 +635,6 @@ canvas {
     width: 100%;
     text-align: left;
     border: 1px solid silver;
-}
-
-#optionsBuildsDeleteButton{
-    margin: 0 auto;
-    background-color: red;
-    color: white;
-}
-
-#optionsBuildsDelete{
-    width: 100%;
-    display: flex;
-    justify-content: center;
 }
 
 .gachaMachine{
