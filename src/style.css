@@ -961,6 +961,7 @@ canvas {
     overflow-x: hidden;
 
     transition: all 0.3s ease-in-out 0s;
+    transition-behavior: allow-discrete;
 }
 
 #curseGachaDisplay:hover{
