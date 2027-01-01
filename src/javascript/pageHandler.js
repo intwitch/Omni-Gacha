@@ -8,6 +8,15 @@ import { subMenuHandler } from "./subMenuHandler"
 export { pageHandler }
 
 import backgroundImage from "/assets/Omni_Gacha_Background.webp?url"
+import tokenRandom from "/assets/items/tokens/RANDOMTICKET.webp?url&no-inline"
+import tokenOne from "/assets/items/tokens/1_STAR.webp?url&no-inline"
+import tokenTwo from "/assets/items/tokens/2_STAR.webp?url&no-inline"
+import tokenThree from "/assets/items/tokens/3_STAR.webp?url&no-inline"
+import tokenFour from "/assets/items/tokens/4_STAR.webp?url&no-inline"
+import tokenFive from "/assets/items/tokens/5_STAR.webp?url&no-inline"
+import tokenSix from "/assets/items/tokens/6_STAR.webp?url&no-inline"
+import tokenSeven from "/assets/items/tokens/7_STAR.webp?url&no-inline"
+import tokenEX from "/assets/items/tokens/EX_STAR.webp?url&no-inline"
 
 class pageHandler {
 
@@ -31,6 +40,18 @@ class pageHandler {
 	#searchResults = {
 		"items": [],
 		"curses": []
+	}
+
+	static tokenURLs = {
+		"0": tokenRandom,
+		"1": tokenOne,
+		"2": tokenTwo,
+		"3": tokenThree,
+		"4": tokenFour,
+		"5": tokenFive,
+		"6": tokenSix,
+		"7": tokenSeven,
+		"8": tokenEX,
 	}
 
 	/**
@@ -555,7 +576,7 @@ class pageHandler {
 		const regexResults = /([1-9])x ([1-9]) Star/.exec(curse.get("reward"))
 
 		document.getElementById("curseGachaRewardAmount").innerText = `${regexResults[1]}x `
-		document.querySelector("#curseGachaReward > img").src = `/assets/items/tokens/${regexResults[2]}_STAR.webp`
+		document.querySelector("#curseGachaReward > img").src = pageHandler.tokenURLs[regexResults[2]]
 
 		const nsfw = curse.get("nsfw")
 		document.getElementById("curseGachaDisplayNSFW").innerText = nsfw ? `NSFW: Yes` : ""
