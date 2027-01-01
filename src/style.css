@@ -563,8 +563,15 @@ canvas {
 
 #optionsBuildsDeleteButton{
     margin: 0 auto;
-    background-color: red;
-    color: white;
+    background: none;
+    border: none;
+
+    height: 7em;
+}
+
+#optionsBuildsDeleteButton img{
+    height: 100%;
+    object-fit: scale-down;
 }
 
 #optionsBuildsDelete{
@@ -1087,4 +1094,17 @@ canvas {
 
 #itemsAdjust > .radio-inputs{
     display: none;
+}
+
+#homeSubmitLinks img, #homeExtraLinks img{
+    height: 100%;
+    object-fit: scale-down;
+}
+
+#homeSubmitLinks a, #homeExtraLinks a{
+    margin: 0px 0.5%;
+}
+
+#homeSubmitLinks, #homeExtraLinks{
+    height: 5em;
 }
