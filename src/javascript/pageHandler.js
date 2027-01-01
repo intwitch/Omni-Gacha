@@ -782,4 +782,13 @@ class pageHandler {
 		const value = parseInt(e.target.value)
 		this.#filteringHandler.adjustRankFilter(value)
 	}
+
+	/**
+	 * clear search results and redraw table
+	 * @param {string} term "items"/"curses" 
+	 */
+	clearSearchResults(term){
+		this.#searchResults[term] = []
+		document.getElementById(`${term == "items" ? "searchItemsTable" : "searchCursesTable"}`).dispatchEvent(pageHandler.redrawRequest)
+	}
 }
