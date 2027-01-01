@@ -307,7 +307,7 @@ button, #logo {
     width: 66%;
     margin: 0 auto;
     background-color: #0008;
-    text-shadow: 2px 2px 2px black;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
 }
 
 #home > h1, #home > h2 {
