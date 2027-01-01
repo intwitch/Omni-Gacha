@@ -809,8 +809,8 @@ canvas {
     position: absolute;
     left: 8.5%;
     right: 8.5%;
-    bottom: 49.5%;
-    max-height: 21.5%;
+    top: 28%;
+    bottom: 49.8%;
     z-index: 3;
 
     overflow-y: hidden;
@@ -820,14 +820,15 @@ canvas {
     border-radius: 0.3em;
 
     transition: all 0.3s ease-in-out 0s;
-    transition-behavior: allow-discrete;
 }
 
 #itemGachaDisplay:hover{
-    left: 0%;
-    right: 0%;
+    left: -20%;
+    right: -20%;
+    top: 2%;
 
-    min-height: 47.5%;
+    height: fit-content;
+    min-height: 50%;
     max-height: 96%;
 
     overflow-y: auto;
