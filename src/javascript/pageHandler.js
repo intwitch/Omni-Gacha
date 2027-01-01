@@ -58,6 +58,17 @@ class pageHandler {
 				fill: "forwards",
 			}
 		},
+
+		"itemsAdjust": {
+			"animation": [
+				{ top: "-40%"},
+				{ top: "0%"}
+			],
+			"options": {
+				duration: 350,
+				fill: "forwards",
+			}
+		}
 	})
 
 	/**
@@ -247,6 +258,7 @@ class pageHandler {
 		eventTarget.parentElement.querySelector("img.selectedToken").classList.remove("selectedToken")
 		eventTarget.querySelector("img").classList.add("selectedToken")
 
+		this.adjustOff()
 		this.#filteringHandler.updateRankFilter(value)
 	}
 
@@ -727,5 +739,47 @@ class pageHandler {
 		itemsTab.style.display = "none"
 		cursesTab.style.display = "none"
 		targetTab.style.display = "block"
+	}
+	
+	/**
+	 * if true display radio buttons
+	 * if unchecked hide them, clear checked, and reset filters accordingly
+	 * @param {boolean} on
+	 */
+	toggleAdjust(on){
+		const radioSection = document.querySelector("#itemsAdjust > .radio-inputs")
+		radioSection.style.display = on ? "flex" : "none";
+
+		if(!on){
+			for(let radio of radioSection.querySelectorAll("input")){
+				radio.checked = false
+			}
+			this.#filteringHandler.adjustRankClear()
+
+		} else{
+			const filters = this.#filteringHandler.starLevelToFilters()
+			const labels = radioSection.querySelectorAll("label span")
+			for(let i = 0; i < labels.length; i++){
+				labels[i].innerText = filters[i]
+			}
+		}
+	}
+
+	/**
+	 * turn off adjust and uncheck the box
+	 */
+	adjustOff(){
+		document.getElementById("itemsAdjustToggle").checked = false
+		this.toggleAdjust(false)
+	}
+
+	/**
+	 * when called, get value of radio box that changed
+	 * then do that new star level
+	 * @param {event} e callback event
+	 */
+	adjustSelectionListener(e){
+		const value = parseInt(e.target.value)
+		this.#filteringHandler.adjustRankFilter(value)
 	}
 }

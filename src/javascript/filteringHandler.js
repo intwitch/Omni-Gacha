@@ -48,6 +48,8 @@ class filteringHandler {
 
 	#filters = structuredClone(filteringHandler.defualtFilters)
 	
+	#selectedToken = 0;
+	
 	/**
 	 * static async function to load and parse the json data
 	 * @param rawData json of rawData to mutate with fetch results
@@ -122,37 +124,53 @@ class filteringHandler {
 	 * @param {Number} starLevel 
 	 */
 	updateRankFilter(starLevel) {
-		switch (starLevel) {
+		this.#selectedToken = starLevel
+		this.#filters.rank = this.starLevelToFilters()
+		this.#updateItemRollData()
+	}
+
+	/**
+	 * depending on starlevel, return that tokens filters
+	 * 0 is pure random, 1 is the one star token, etc...
+	 * @param {number} starLevel current star level if not specified
+	 * @returns {string[]}
+	 */
+	starLevelToFilters(starlevel = this.#selectedToken) {
+		switch (starlevel) {
 			case 0:
 			default:
-				this.#filters.rank = filteringHandler.defualtFilters.rank
-				break;
+				return filteringHandler.defualtFilters.rank;
 			case 1:
-				this.#filters.rank = ["F", "E", "D"];
-				break;
+				return ["F", "E", "D"];
 			case 2:
-				this.#filters.rank = ["E", "D", "C"];
-				break;
+				return ["E", "D", "C"];
 			case 3:
-				this.#filters.rank = ["D", "C", "B"];
-				break;
+				return ["D", "C", "B"];
 			case 4:
-				this.#filters.rank = ["C", "B", "A"];
-				break;
+				return ["C", "B", "A"];
 			case 5:
-				this.#filters.rank = ["B", "A", "S"];
-				break;
+				return ["B", "A", "S"];
 			case 6:
-				this.#filters.rank = ["A", "S", "SS"];
-				break;
+				return ["A", "S", "SS"];
 			case 7:
-				this.#filters.rank = ["S", "SS", "SSS"];
-				break;
+				return ["S", "SS", "SSS"];
 			case 8:
-				this.#filters.rank = ["SS", "SSS", "EX"];
-				break;
+				return ["SS", "SSS", "EX"];
 		}
+	}
+
+	/**
+	 * for use in items adjust
+	 * look at the star level, get the correct filetrs, adjust according to numeric value, 0 being lowest rank
+	 * @param {number} value 
+	 */
+	adjustRankFilter(value){
+		this.#filters.rank = [this.starLevelToFilters()[value]]
 		this.#updateItemRollData()
+	}
+
+	adjustRankClear(){
+		this.updateRankFilter(this.#selectedToken)
 	}
 
 	/**

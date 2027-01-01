@@ -796,6 +796,11 @@ canvas {
     width: fit-content;
 }
 
+#itemGachaMachine > div{
+    border-radius: 0.3em;
+    border: 0.3em solid #666;
+}
+
 #itemGachaDisplay{
     padding: 0;
     background-color: var(--sub-element-color);
@@ -1009,4 +1014,71 @@ canvas {
 
 #home a:link{
     color: #0088FF;
+}
+
+.radio-inputs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  border-radius: 0.5rem;
+  background-color: #EEE;
+  box-sizing: border-box;
+  box-shadow: 0 0 0px 1px rgba(0, 0, 0, 0.06);
+  padding: 0px;
+  width: 100%;
+  font-size: 14px;
+}
+
+.radio-inputs .radio {
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+.radio-inputs .radio input {
+  display: none;
+}
+
+.radio-inputs .radio .name {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.3em;
+  border: none;
+  padding: 0 0;
+  color: rgba(51, 65, 85, 1);
+  transition: all .15s ease-in-out;
+}
+
+.radio-inputs .radio input:checked + .name {
+  background-color: #fff;
+  font-weight: 600;
+}
+
+#itemsAdjust{
+    padding: 0px 0px;
+    margin: 0px 0px;
+    background: #000a59;
+    background: linear-gradient(127deg,rgba(0, 10, 89, 1) 0%, rgba(170, 45, 253, 1) 100%);
+
+    position: absolute;
+    z-index: 5;
+
+    top: 0%;
+    height: 35%;
+    width: 50%;
+    left: 25%;
+
+    text-align: center;
+    overflow-y: auto;
+
+    display: none;
+}
+
+#itemsAdjust h3{
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+}
+
+#itemsAdjust > .radio-inputs{
+    display: none;
 }

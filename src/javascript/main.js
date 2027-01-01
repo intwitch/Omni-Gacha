@@ -119,7 +119,7 @@ function createAllEventHandlers(page) {
 	document.body.querySelector("main").addEventListener("click", (e) => { page.globalClickListener(e)}, true)
 	document.getElementById("itemStarLevel").addEventListener("click", (e) => { page.itemsSubMenuGroup.toggle("itemTokenDropdown", e) })
 	document.getElementById("itemCategorySelector").addEventListener("click", (e) => { page.itemsSubMenuGroup.toggle("itemsCategoryFilter", e) })
-	
+	document.getElementById("itemAdjust").addEventListener("click", (e) => {page.itemsSubMenuGroup.toggle("itemsAdjust", e)})
 
 	document.getElementById("itemCopyRoll").addEventListener("click", () => {page.copyLatestItem()})
 
@@ -167,4 +167,7 @@ function createAllEventHandlers(page) {
 
 	document.getElementById("searchSelectItems").addEventListener("click", () => { page.changeSearchTab("items") })
 	document.getElementById("searchSelectCurses").addEventListener("click", () => { page.changeSearchTab("curses") })
+
+	document.getElementById("itemsAdjustToggle").addEventListener("change", (e) => { page.toggleAdjust(e.target.checked) })
+	document.querySelector("#itemsAdjust > .radio-inputs").addEventListener("change", (e) => { page.adjustSelectionListener(e) })
 };
