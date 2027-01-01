@@ -1002,3 +1002,11 @@ canvas {
 #homeExtraLinks, #homeSubmitLinks{
     border-radius: 5px;
 }
+
+#home a{
+    color: #8800AA;
+}
+
+#home a:link{
+    color: #0088FF;
+}
