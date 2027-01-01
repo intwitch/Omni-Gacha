@@ -30,6 +30,7 @@ table caption {
     text-shadow: 3px 3px 4px #000000;
     color: #F1F5F9;
     height: fit-content;
+    border-radius: 0.5em;
 }
 
 table caption h2 {
@@ -55,6 +56,7 @@ span {
 
 td, th {
     text-align: center;
+    border-radius: 0.3em;
 }
 
 div{
@@ -83,6 +85,8 @@ button, select {
     margin-left: 20px;
     text-align: center;
     margin-bottom: 10px;
+
+    border-radius: 0.3em;
 }
 
 table {
@@ -92,6 +96,7 @@ table {
     color: #94A3B8;
     margin-bottom: 5em;
     background-color: var(--sub-element-color);
+    border-radius: 0.5em;
 }
 
 table th {
@@ -146,16 +151,26 @@ main {
     top: 0;
 }
 
-#selector > button.tabButton, #backLink > button{
-    width: 5%;
-    background-color: var(--unselected-button-color);
-    margin: auto 1.5em;
+#selector > button.tabButton, #backLink > button, #optionsButton{
+    width: fit-content;
+    background: none;
+    border: none;
+    margin: auto 0.1%;
     height: 3em;
 }
 
+/**
 .selectedButton {
     background-color: var(--selected-button-color) !important;
-    /* Is important blunt? yes. but I really don't care.*/
+    Is important blunt? yes. but I really don't care.
+    also might not need this anymore
+}
+*/
+header button img{
+    object-fit: scale-down;
+    margin: 0;
+    width: 100%;
+    height: 100%;
 }
 
 #backLink button{
@@ -271,8 +286,9 @@ input.advancedSearch{
 
 #logo {
     margin-right: auto;
+    margin-left: 1%;
     object-fit: contain;
-    height: 4em;
+    height: 5em;
 }
 
 button, #logo {
@@ -289,10 +305,9 @@ button, #logo {
     align-items: center;
     text-align: center;
     width: 66%;
-    height: 85vh;
     margin: 0 auto;
-    background-color: var(--transparent-sub-element);
-    overflow-y: hidden;
+    background-color: #0008;
+      text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
 }
 
 #home > h1, #home > h2 {
@@ -482,15 +497,6 @@ canvas {
     background-color: #ffbf00;
 }
 
-#optionsButton{
-    height: fit-content;
-    font-size: xx-large;
-    background: none!important;
-    border: none;
-    color: #0077FF;
-    margin: 0 0;
-}
-
 #optionsMenu{
     width: 20%;
     height: 100%;
@@ -500,7 +506,7 @@ canvas {
     right: 0;
 
     z-index: 10;
-    background-color: #52527A;
+    background-color: #002;
     overflow-y: auto;
     overflow-x: hidden;
     
@@ -508,15 +514,16 @@ canvas {
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch;
-    justify-content: space-around;
+    justify-content: start;
 
     display: none;
 }
 
 #optionsMenu > * {
-    margin: auto 0px;
+    margin: 0% 0%;
+    margin-top: 2%;
 
-    background-color: var(--sub-element-color);
+    background-color: hsl(288, 100%, 20%);
 }
 
 .switch input{
@@ -546,10 +553,43 @@ canvas {
     margin: auto
 }
 
+#buildManagement{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+
+    justify-content: space-around;
+}
+
+#optionsBuildsDeleteButton{
+    margin: 0 auto;
+    background: none;
+    border: none;
+
+    height: 7em;
+}
+
+#optionsBuildsDeleteButton img{
+    height: 100%;
+    object-fit: scale-down;
+}
+
+#optionsBuildsDelete{
+    width: fit-content;
+    display: flex;
+    justify-content: center;
+}
+
 #optionsBuilds{
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
+
+    width: 50%;
+}
+
+#optionsBuilds input{
+    width: fit-content;
 }
 
 #optionsBuilds > *{
@@ -606,18 +646,6 @@ canvas {
     width: 100%;
     text-align: left;
     border: 1px solid silver;
-}
-
-#optionsBuildsDeleteButton{
-    margin: 0 auto;
-    background-color: red;
-    color: white;
-}
-
-#optionsBuildsDelete{
-    width: 100%;
-    display: flex;
-    justify-content: center;
 }
 
 .gachaMachine{
@@ -725,7 +753,7 @@ canvas {
     width: 65%;
 }
 
-#items{
+#items, #curses{
     padding: 0;
 }
 
@@ -775,6 +803,11 @@ canvas {
     width: fit-content;
 }
 
+#itemGachaMachine > div{
+    border-radius: 0.3em;
+    border: 0.3em solid #666;
+}
+
 #itemGachaDisplay{
     padding: 0;
     background-color: var(--sub-element-color);
@@ -784,11 +817,14 @@ canvas {
     left: 8.5%;
     right: 8.5%;
     top: 28%;
-    bottom: 50%;
+    bottom: 49.8%;
     z-index: 3;
 
     overflow-y: hidden;
     overflow-x: hidden;
+
+    border: 0.3em solid #666;
+    border-radius: 0.3em;
 
     transition: all 0.3s ease-in-out 0s;
 }
@@ -853,4 +889,224 @@ canvas {
 
 #itemGachaDisplayStats span{
     background-color: #000077;
+}
+
+#searchItems, #searchCurses{
+    margin: 0px 0px;
+}
+
+#searchCurses{
+    display: none;
+}
+
+#searchSelect{
+    background-color: #002;
+    width: 100%;
+    border: 2px solid #444;
+    height: min-content;
+    padding: 5px;
+    
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 1%;
+}
+
+#searchSelect button{
+    padding: 0px;
+    margin: auto auto;
+    height: 3.5em;
+    background: none;
+    border: none;
+    color: #FFF;
+    text-shadow: 2px 2px 5px #000;
+}
+
+#searchSelect img{
+    object-fit: scale-down;
+    height: 100%;
+}
+
+#homeTextEmphasis{
+    font-style: italic;
+    color: rgb(163, 139, 0);
+}
+
+#homeTokens img{
+    width: 5em;
+    height: 5em;
+}
+
+#homeExtraLinks, #homeSubmitLinks{
+    display: flex;
+    flex-flow: row balance;
+    justify-content: space-around;
+    width: 100%;
+    background-color: #9995;
+}
+
+.noMargin{
+    margin: 0;
+}
+
+#curseGachaDisplay{
+    background-color: gray;
+    color: #000;
+
+    position: absolute;
+    left: 7.05%;
+    bottom: 26%;
+
+    width: calc(85.45% - 0.3em);
+    max-height: calc(22.6% - 0.3em);
+
+    border: 0.3em solid #500077;
+    
+
+    z-index: 3;
+
+    overflow-y: hidden;
+    overflow-x: hidden;
+
+    transition: all 0.3s ease-in-out 0s;
+    transition-behavior: allow-discrete;
+}
+
+#curseGachaDisplay:hover{
+    max-height: 60%;
+    overflow-y: auto;
+}
+
+#cursesRollButton{
+    position: absolute;
+    left: 40.8%;
+    top: 23%;
+
+    width: 18.5%;
+    height: 18.5%;
+
+    border-radius: 100%;
+}
+
+#cursesSaveButton{
+    position: absolute;
+    left: 37.5%;
+    top: 78%;
+
+    width: 25%;
+    height: 7.5%;
+}
+
+#cursesMachine > *{
+    margin: 0px 0px;
+    padding: 0px 0px;
+}
+
+#curseGachaDisplay > * {
+    border: 1px solid #000;
+}
+
+#curseGachaReward{
+    float: right;
+
+    width: fit-content;
+    height: fit-content
+}
+
+#curseGachaReward img{
+    width: 3.5em;
+    height: 3.5em;  
+}
+
+#homeExtraLinks, #homeSubmitLinks{
+    border-radius: 5px;
+}
+
+#home a{
+    color: #8800AA;
+}
+
+#home a:link{
+    color: #0088FF;
+}
+
+.radio-inputs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  border-radius: 0.5rem;
+  background-color: #EEE;
+  box-sizing: border-box;
+  box-shadow: 0 0 0px 1px rgba(0, 0, 0, 0.06);
+  padding: 0px;
+  width: 100%;
+  font-size: 14px;
+}
+
+.radio-inputs .radio {
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+.radio-inputs .radio input {
+  display: none;
+}
+
+.radio-inputs .radio .name {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.3em;
+  border: none;
+  padding: 0 0;
+  color: rgba(51, 65, 85, 1);
+  transition: all .15s ease-in-out;
+}
+
+.radio-inputs .radio input:checked + .name {
+  background-color: #fff;
+  font-weight: 600;
+}
+
+#itemsAdjust{
+    padding: 0px 0px;
+    margin: 0px 0px;
+    background: #000a59;
+    background: linear-gradient(127deg,rgba(0, 10, 89, 1) 0%, rgba(170, 45, 253, 1) 100%);
+
+    position: absolute;
+    z-index: 5;
+
+    top: 0%;
+    height: 35%;
+    width: 50%;
+    left: 25%;
+
+    text-align: center;
+    overflow-y: auto;
+
+    display: none;
+}
+
+#itemsAdjust h3{
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+}
+
+#itemsAdjust > .radio-inputs{
+    display: none;
+}
+
+#homeSubmitLinks img, #homeExtraLinks img{
+    height: 100%;
+    width: 100%;
+    object-fit: scale-down;
+}
+
+#homeSubmitLinks a, #homeExtraLinks a{
+    margin: 0px 0.5%;
+}
+
+#homeSubmitLinks, #homeExtraLinks{
+    height: 5em;
+    width: 100%;
 }

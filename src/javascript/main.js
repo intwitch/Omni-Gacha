@@ -30,7 +30,7 @@ window.onload = function () {
  * @param {string} input 
  * @returns spllit array
  */
-function smartSplit(input, split) {
+function smartSplit(input, split, keepQuotes = false) {
 
 	var insideQuote = false;
 	var splitArray = input.split("");
@@ -40,6 +40,7 @@ function smartSplit(input, split) {
 	for (let char of splitArray) {
 		if (char == '\"') {
 			insideQuote = !insideQuote;
+			if(keepQuotes) finalArray[index] += char
 			continue;
 		}
 		if (char == split && !insideQuote) {
@@ -50,6 +51,8 @@ function smartSplit(input, split) {
 			finalArray[index] += char;
 		}
 	}
+
+	if(finalArray[index] == "") finalArray = finalArray.slice(0,-1)
 	return finalArray
 }
 
@@ -87,7 +90,6 @@ function arrayMerge(sourceArrays) {
  */
 function createAllEventHandlers(page) {
 
-	const cursesRollTable = document.querySelector(".rollTable.cursesTable")
 	const itemsHistoryTable = document.querySelector(".historyTable.itemsTable")
 	const cursesHistoryTable = document.querySelector(".historyTable.cursesTable")
 	const itemsSaveTables = document.querySelectorAll(".saveTable.itemsTable")
@@ -96,8 +98,8 @@ function createAllEventHandlers(page) {
 	const searchCursesTable = document.getElementById("searchCursesTable")
 
 	const itemGachaDisplay = document.getElementById("itemGachaDisplay")
+	const curseGachaDisplay = document.getElementById("curseGachaDisplay")
 
-	cursesRollTable.addEventListener("redrawRequest", (e) => { page.redrawRollTableListener(e, "curses") })
 	itemsHistoryTable.addEventListener("redrawRequest", (e) => { page.redrawHistoryTableListener(e, "items") })
 	cursesHistoryTable.addEventListener("redrawRequest", (e) => { page.redrawHistoryTableListener(e, "curses") })
 	searchItemsTable.addEventListener("redrawRequest", (e) => { page.redrawSearchTableListener(e, "items") })
@@ -110,13 +112,14 @@ function createAllEventHandlers(page) {
 	}
 
 	itemGachaDisplay.addEventListener("redrawRequest", () => {page.redrawItemGachaDisplay()})
+	curseGachaDisplay.addEventListener("redrawRequest", () => {page.redrawCurseGachaDisplay()})
 
 	document.getElementById("itemTokenDropdown").addEventListener("click", (e) => {page.rankFilterChangeListener(e)})
 
 	document.body.querySelector("main").addEventListener("click", (e) => { page.globalClickListener(e)}, true)
 	document.getElementById("itemStarLevel").addEventListener("click", (e) => { page.itemsSubMenuGroup.toggle("itemTokenDropdown", e) })
 	document.getElementById("itemCategorySelector").addEventListener("click", (e) => { page.itemsSubMenuGroup.toggle("itemsCategoryFilter", e) })
-	
+	document.getElementById("itemAdjust").addEventListener("click", (e) => {page.itemsSubMenuGroup.toggle("itemsAdjust", e)})
 
 	document.getElementById("itemCopyRoll").addEventListener("click", () => {page.copyLatestItem()})
 
@@ -161,4 +164,13 @@ function createAllEventHandlers(page) {
 
 	document.getElementById("searchItemsButton").addEventListener("click", (e) => { page.searchListener(e, "items") })
 	document.getElementById("searchCursesButton").addEventListener("click", (e) => { page.searchListener(e, "curses") })
+	document.getElementById("searchItemsClear").addEventListener("click", () => { page.clearSearchResults("items") })
+	document.getElementById("searchCursesClear").addEventListener("click", () => { page.clearSearchResults("curses") })
+
+
+	document.getElementById("searchSelectItems").addEventListener("click", () => { page.changeSearchTab("items") })
+	document.getElementById("searchSelectCurses").addEventListener("click", () => { page.changeSearchTab("curses") })
+
+	document.getElementById("itemsAdjustToggle").addEventListener("change", (e) => { page.toggleAdjust(e.target.checked) })
+	document.querySelector("#itemsAdjust > .radio-inputs").addEventListener("change", (e) => { page.adjustSelectionListener(e) })
 };

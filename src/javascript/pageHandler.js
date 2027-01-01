@@ -58,6 +58,17 @@ class pageHandler {
 				fill: "forwards",
 			}
 		},
+
+		"itemsAdjust": {
+			"animation": [
+				{ top: "-40%"},
+				{ top: "0%"}
+			],
+			"options": {
+				duration: 350,
+				fill: "forwards",
+			}
+		}
 	})
 
 	/**
@@ -247,6 +258,7 @@ class pageHandler {
 		eventTarget.parentElement.querySelector("img.selectedToken").classList.remove("selectedToken")
 		eventTarget.querySelector("img").classList.add("selectedToken")
 
+		this.adjustOff()
 		this.#filteringHandler.updateRankFilter(value)
 	}
 
@@ -487,9 +499,13 @@ class pageHandler {
 	 * @param {string} term 
 	 */
 	searchListener(e, term){
-		const searchString = this.getSearchString(term);
-		this.#searchResults[term] = this.#filteringHandler.searchTerm(searchString, term)
-		document.querySelector(`.${term}Table.searchTable`).dispatchEvent(pageHandler.redrawRequest)
+		try{
+			const searchString = this.getSearchString(term);
+			this.#searchResults[term] = this.#filteringHandler.searchTerm(searchString, term)
+			document.querySelector(`.${term}Table.searchTable`).dispatchEvent(pageHandler.redrawRequest)
+		} catch(e){
+			alert(`Search failed with error: ${e}\nContact Intwitch`)
+		}
 	}
 
 	/**
@@ -528,6 +544,21 @@ class pageHandler {
 
 		//display tags
 		document.getElementById("itemGachaDisplayTags").innerText = item.tags.toString()
+	}
+
+	redrawCurseGachaDisplay(){
+		const curse = this.#history.curses[0]
+		document.getElementById("curseGachaHeader").innerText = curse.getDisplayHeader();
+		document.getElementById("curseGachaDescription").innerText = curse.get("description")
+		document.getElementById("curseGachaResolution").innerText = curse.get("resolution")
+		// capturing group 1 is amount, capturing group 2 is star level
+		const regexResults = /([1-9])x ([1-9]) Star/.exec(curse.get("reward"))
+
+		document.getElementById("curseGachaRewardAmount").innerText = `${regexResults[1]}x `
+		document.querySelector("#curseGachaReward > img").src = `/assets/items/tokens/${regexResults[2]}_STAR.webp`
+
+		const nsfw = curse.get("nsfw")
+		document.getElementById("curseGachaDisplayNSFW").innerText = nsfw ? `NSFW: Yes` : ""
 	}
 
 	/**
@@ -662,7 +693,7 @@ class pageHandler {
 	 */
 	roll(term) {
 		try {
-			const rollDisplay = (term == "items") ? document.getElementById("itemGachaDisplay") : document.querySelector(`.rollTable.${term}Table`)
+			const rollDisplay = (term == "items") ? document.getElementById("itemGachaDisplay") : document.getElementById("curseGachaDisplay")
 			const result = this.#filteringHandler.getRandomTerm(term)
 
 			this.#history[term].unshift(result)
@@ -698,5 +729,66 @@ class pageHandler {
 
 	static copyItem(item){
 		navigator.clipboard.writeText(item.toString())
+	}
+
+	changeSearchTab(term){
+		const itemsTab = document.getElementById("searchItems")
+		const cursesTab = document.getElementById("searchCurses")
+		const targetTab = (term == "items") ? itemsTab : cursesTab
+
+		itemsTab.style.display = "none"
+		cursesTab.style.display = "none"
+		targetTab.style.display = "block"
+	}
+	
+	/**
+	 * if true display radio buttons
+	 * if unchecked hide them, clear checked, and reset filters accordingly
+	 * @param {boolean} on
+	 */
+	toggleAdjust(on){
+		const radioSection = document.querySelector("#itemsAdjust > .radio-inputs")
+		radioSection.style.display = on ? "flex" : "none";
+
+		if(!on){
+			for(let radio of radioSection.querySelectorAll("input")){
+				radio.checked = false
+			}
+			this.#filteringHandler.adjustRankClear()
+
+		} else{
+			const filters = this.#filteringHandler.starLevelToFilters()
+			const labels = radioSection.querySelectorAll("label span")
+			for(let i = 0; i < labels.length; i++){
+				labels[i].innerText = filters[i]
+			}
+		}
+	}
+
+	/**
+	 * turn off adjust and uncheck the box
+	 */
+	adjustOff(){
+		document.getElementById("itemsAdjustToggle").checked = false
+		this.toggleAdjust(false)
+	}
+
+	/**
+	 * when called, get value of radio box that changed
+	 * then do that new star level
+	 * @param {event} e callback event
+	 */
+	adjustSelectionListener(e){
+		const value = parseInt(e.target.value)
+		this.#filteringHandler.adjustRankFilter(value)
+	}
+
+	/**
+	 * clear search results and redraw table
+	 * @param {string} term "items"/"curses" 
+	 */
+	clearSearchResults(term){
+		this.#searchResults[term] = []
+		document.getElementById(`${term == "items" ? "searchItemsTable" : "searchCursesTable"}`).dispatchEvent(pageHandler.redrawRequest)
 	}
 }
