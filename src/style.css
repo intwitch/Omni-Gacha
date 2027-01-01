@@ -1098,6 +1098,7 @@ canvas {
 
 #homeSubmitLinks img, #homeExtraLinks img{
     height: 100%;
+    width: 100%;
     object-fit: scale-down;
 }
 
@@ -1107,4 +1108,5 @@ canvas {
 
 #homeSubmitLinks, #homeExtraLinks{
     height: 5em;
+    width: 100%;
 }
