@@ -1104,6 +1104,7 @@ canvas {
 
 #homeSubmitLinks a, #homeExtraLinks a{
     margin: 0px 0.5%;
+    width: 18%;
 }
 
 #homeSubmitLinks, #homeExtraLinks{
