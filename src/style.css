@@ -582,10 +582,8 @@ canvas {
 
 #optionsBuilds{
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: balance;
     align-items: center;
-
-    width: 50%;
 }
 
 #optionsBuilds input{
