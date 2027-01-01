@@ -371,11 +371,11 @@ class filteringHandler {
 	#searchTextToObjects(searchText){
 		//const searchValues = this.#searchTextVerifySplit(searchText)
 		//look, verifiction was breaking people searching for re:zero, skipping it. TODO fix later
-		const searchValues = smartSplit(searchText, " ", false)
+		const searchValues = smartSplit(searchText, " ", true)
 		const searchObjects = []
 
 		for(let string of searchValues){
-			const parts = smartSplit(searchText, ":")
+			const parts = smartSplit(string, ":")
 			searchObjects.push({
 				properties: smartSplit(parts[0], ","),
 				values: smartSplit(parts[1], ",")

@@ -611,9 +611,8 @@ class pageHandler {
 		searchString += seriesValue ? (((term == "items") ? "series" : "resolution") + `:"${seriesValue}" `) : ""
 		searchString += descriptionValue ? `description:"${descriptionValue}" ` : ""
 		searchString += advancedValue
-		searchString.trim()
-		
-		return searchString
+
+		return searchString.trim()
 	}
 
 	/**
