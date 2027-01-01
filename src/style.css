@@ -30,6 +30,7 @@ table caption {
     text-shadow: 3px 3px 4px #000000;
     color: #F1F5F9;
     height: fit-content;
+    border-radius: 0.5em;
 }
 
 table caption h2 {
@@ -55,6 +56,7 @@ span {
 
 td, th {
     text-align: center;
+    border-radius: 0.3em;
 }
 
 div{
@@ -83,6 +85,8 @@ button, select {
     margin-left: 20px;
     text-align: center;
     margin-bottom: 10px;
+
+    border-radius: 0.3em;
 }
 
 table {
@@ -92,6 +96,7 @@ table {
     color: #94A3B8;
     margin-bottom: 5em;
     background-color: var(--sub-element-color);
+    border-radius: 0.5em;
 }
 
 table th {
@@ -800,11 +805,14 @@ canvas {
     left: 8.5%;
     right: 8.5%;
     top: 28%;
-    bottom: 50%;
+    bottom: 49.8%;
     z-index: 3;
 
     overflow-y: hidden;
     overflow-x: hidden;
+
+    border: 0.3em solid #666;
+    border-radius: 0.3em;
 
     transition: all 0.3s ease-in-out 0s;
 }
@@ -931,8 +939,11 @@ canvas {
     left: 7.05%;
     bottom: 26%;
 
-    width: 86%;
-    height: 23%;
+    width: calc(85.45% - 0.3em);
+    height: calc(22.6% - 0.3em);
+
+    border: 0.3em solid #500077;
+    
 
     z-index: 3;
 
@@ -986,4 +997,8 @@ canvas {
 #curseGachaReward img{
     width: 3.5em;
     height: 3.5em;  
+}
+
+#homeExtraLinks, #homeSubmitLinks{
+    border-radius: 5px;
 }
